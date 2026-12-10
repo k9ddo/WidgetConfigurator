@@ -468,11 +468,12 @@
     }
 
     function getInternals() {
-      if (typeof window.webpackChunkdiscord_developers === "undefined") {
+      const chunk = window.rspackChunkdiscord_developers ?? window.webpackChunkdiscord_developers;
+      if (typeof chunk === "undefined") {
         throw new Error("Discord Engine Module Bundle is absent. Allow portal core initialization dependencies to populate fully[cite: 2].");
       }
-      const wpRequire = window.webpackChunkdiscord_developers.push([["dwc_" + Math.random()], {}, (r) => r]);
-      window.webpackChunkdiscord_developers.pop();
+      const wpRequire = chunk.push([["dwc_" + Math.random()], {}, (r) => r]);
+      chunk.pop();
       const find = (pred, name) => {
         const mod = Object.values(wpRequire.c).find(pred);
         if (!mod) throw new Error(`Internal binding error for ${name}.`);
